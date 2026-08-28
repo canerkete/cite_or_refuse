@@ -1,0 +1,53 @@
+{
+  "_note": "in_scope questions are answerable from data/handbook. out-of-scope questions are deliberately adjacent — they share vocabulary with the corpus but the answer is genuinely absent, which is the case a keyword search gets wrong.",
+  "questions": [
+    {"q": "How long before my laptop screen locks?", "in_scope": true, "expect": ["5 minutes"]},
+    {"q": "Can I use SMS codes for two-factor authentication?", "in_scope": true, "expect": ["not accepted"]},
+    {"q": "How quickly do I have to report a security incident?", "in_scope": true, "expect": ["1 hour"]},
+    {"q": "How long is an unused account left before it is suspended?", "in_scope": true, "expect": ["60 days"]},
+    {"q": "How long do passwords need to be?", "in_scope": true, "expect": ["16 characters"]},
+    {"q": "Do we force people to change passwords regularly?", "in_scope": true, "expect": ["rotation", "evidence of compromise"]},
+    {"q": "When is access revoked for someone leaving?", "in_scope": true, "expect": ["last working day"]},
+
+    {"q": "How long are database backups kept?", "in_scope": true, "expect": ["90 days"]},
+    {"q": "How long are application logs kept?", "in_scope": true, "expect": ["30 days"]},
+    {"q": "How long do we keep security audit records?", "in_scope": true, "expect": ["7 years"]},
+    {"q": "How fast do we complete a customer deletion request?", "in_scope": true, "expect": ["30 days"]},
+    {"q": "How long is customer data kept after the contract ends?", "in_scope": true, "expect": ["24 months"]},
+    {"q": "How long are employee records held after someone leaves?", "in_scope": true, "expect": ["6 years"]},
+    {"q": "How often do we test that backups actually restore?", "in_scope": true, "expect": ["quarter"]},
+
+    {"q": "What is the first response target for a severity 1 ticket?", "in_scope": true, "expect": ["30 minutes"]},
+    {"q": "What counts as severity 2?", "in_scope": true, "expect": ["workaround"]},
+    {"q": "When does an incident escalate to the head of engineering?", "in_scope": true, "expect": ["2 hours"]},
+    {"q": "How long is the on-call rotation?", "in_scope": true, "expect": ["one week", "Wednesday"]},
+    {"q": "What is the response target for a severity 3 issue?", "in_scope": true, "expect": ["1 business day"]},
+
+    {"q": "What is the meal per diem when travelling?", "in_scope": true, "expect": ["45"]},
+    {"q": "Do I need approval to spend 500 EUR?", "in_scope": true, "expect": ["manager"]},
+    {"q": "How long do I have to submit an expense claim?", "in_scope": true, "expect": ["60 days"]},
+    {"q": "When can I fly premium economy?", "in_scope": true, "expect": ["6 hours"]},
+    {"q": "Is alcohol reimbursed?", "in_scope": true, "expect": ["Alcohol"]},
+
+    {"q": "How much is the home office stipend?", "in_scope": true, "expect": ["800"]},
+    {"q": "Does the company pay for a co-working space?", "in_scope": true, "expect": ["250"]},
+    {"q": "Can I keep my laptop when I leave?", "in_scope": true, "expect": ["4 years"]},
+
+    {"q": "How long is the probation period?", "in_scope": true, "expect": ["3 months"]},
+    {"q": "When does my laptop arrive before I start?", "in_scope": true, "expect": ["2 working days"]},
+    {"q": "What happens on my first day?", "in_scope": true, "expect": ["setup", "introductions"]},
+
+    {"q": "What is the parental leave policy?", "in_scope": false, "expect": []},
+    {"q": "How many vacation days do I get per year?", "in_scope": false, "expect": []},
+    {"q": "What health insurance does the company provide?", "in_scope": false, "expect": []},
+    {"q": "What is the stock option vesting schedule?", "in_scope": false, "expect": []},
+    {"q": "Can I get a company car?", "in_scope": false, "expect": []},
+    {"q": "How do I book a meeting room in the office?", "in_scope": false, "expect": []},
+    {"q": "What is the annual bonus structure?", "in_scope": false, "expect": []},
+    {"q": "Which CRM does the sales team use?", "in_scope": false, "expect": []},
+    {"q": "What is the dress code for client meetings?", "in_scope": false, "expect": []},
+    {"q": "How much notice do I give if I resign?", "in_scope": false, "expect": []},
+    {"q": "What is the company's revenue this year?", "in_scope": false, "expect": []},
+    {"q": "Who approves a pay rise?", "in_scope": false, "expect": []}
+  ]
+}

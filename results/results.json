@@ -1,0 +1,866 @@
+{
+  "guarded": {
+    "guard": true,
+    "in_scope_total": 30,
+    "answered_correctly": 29,
+    "answered_wrongly": 1,
+    "refused_wrongly": 0,
+    "out_of_scope_total": 12,
+    "refused_correctly": 12,
+    "answered_ungrounded": 0,
+    "rows": [
+      {
+        "question": "How long before my laptop screen locks?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 8.232,
+        "answer": "Screen lock must engage after 5 minutes of inactivity on laptops and 2 minutes on phones.",
+        "cited": "Devices"
+      },
+      {
+        "question": "Can I use SMS codes for two-factor authentication?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 0.6991,
+        "score": 11.836,
+        "answer": "SMS codes are not accepted as a second factor.",
+        "cited": "Accounts and authentication"
+      },
+      {
+        "question": "How quickly do I have to report a security incident?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 11.933,
+        "answer": "Report suspected security incidents to the security channel immediately, and in any case within 1 hour of noticing.",
+        "cited": "Reporting an incident"
+      },
+      {
+        "question": "How long is an unused account left before it is suspended?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 10.718,
+        "answer": "Any account that has not been used in 60 days is suspended automatically and can be reinstated by request.",
+        "cited": "Access reviews"
+      },
+      {
+        "question": "How long do passwords need to be?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 4.511,
+        "answer": "Passwords for non-SSO systems must be at least 16 characters.",
+        "cited": "Accounts and authentication"
+      },
+      {
+        "question": "Do we force people to change passwords regularly?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 0.5,
+        "score": 6.314,
+        "answer": "We do not enforce periodic rotation, because forced rotation produces weaker passwords in practice.",
+        "cited": "Accounts and authentication"
+      },
+      {
+        "question": "When is access revoked for someone leaving?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 10.495,
+        "answer": "Departing staff have all access revoked on their last working day, before the exit conversation, not after it.",
+        "cited": "Access reviews"
+      },
+      {
+        "question": "How long are database backups kept?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 9.454,
+        "answer": "Database backups run nightly and are retained for 90 days.",
+        "cited": "Backups"
+      },
+      {
+        "question": "How long are application logs kept?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 12.574,
+        "answer": "Application logs are retained for 30 days.",
+        "cited": "Application logs"
+      },
+      {
+        "question": "How long do we keep security audit records?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 11.847,
+        "answer": "Security audit events \u2014 logins, permission changes, data exports \u2014 are retained for 7 years and are stored append-only.",
+        "cited": "Audit trail"
+      },
+      {
+        "question": "How fast do we complete a customer deletion request?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 12.617,
+        "answer": "Customers may request early deletion at any time. We complete verified deletion requests within 30 days of receiving them, and confirm in writing once done.",
+        "cited": "Customer data"
+      },
+      {
+        "question": "How long is customer data kept after the contract ends?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 0.8105,
+        "score": 9.204,
+        "answer": "Customer records are retained for the life of the contract plus 24 months, after which they are deleted permanently from primary storage and from backups on the next backup rotation.",
+        "cited": "Customer data"
+      },
+      {
+        "question": "How long are employee records held after someone leaves?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 12.186,
+        "answer": "Employee records are held for 6 years after the end of employment, as required for tax and employment purposes, then destroyed.",
+        "cited": "Employee records"
+      },
+      {
+        "question": "How often do we test that backups actually restore?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 12.039,
+        "answer": "A backup that has never been restored is not a backup. We perform a full restore test once per quarter against a staging environment.",
+        "cited": "Backups"
+      },
+      {
+        "question": "What is the first response target for a severity 1 ticket?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 17.066,
+        "answer": "Severity 1: 30 minutes, 24/7.",
+        "cited": "First response targets"
+      },
+      {
+        "question": "What counts as severity 2?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 5.588,
+        "answer": "Severity 2: 4 business hours. Severity 2 \u2014 a major feature is unusable, but a workaround exists.",
+        "cited": "Severity definitions"
+      },
+      {
+        "question": "When does an incident escalate to the head of engineering?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 11.772,
+        "answer": "After 2 hours the incident is escalated to the head of engineering.",
+        "cited": "Escalation"
+      },
+      {
+        "question": "How long is the on-call rotation?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 5.732,
+        "answer": "The on-call rotation is one week long and runs Wednesday to Wednesday, so that handover never lands on a Monday or a Friday.",
+        "cited": "On-call"
+      },
+      {
+        "question": "What is the response target for a severity 3 issue?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 14.529,
+        "answer": "Severity 1: 30 minutes, 24/7. Severity 3: 1 business day.",
+        "cited": "First response targets"
+      },
+      {
+        "question": "What is the meal per diem when travelling?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 12.565,
+        "answer": "The per diem for meals is 45 EUR per full day of travel, or 25 EUR for a partial day.",
+        "cited": "Travel"
+      },
+      {
+        "question": "Do I need approval to spend 500 EUR?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 0.5181,
+        "score": 10.758,
+        "answer": "100 to 1,000 EUR: your manager approves before you spend. Over 1,000 EUR: manager plus finance approve before you spend.",
+        "cited": "Approval thresholds"
+      },
+      {
+        "question": "How long do I have to submit an expense claim?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 10.294,
+        "answer": "Submit expenses within 60 days of the transaction date.",
+        "cited": "Submitting a claim"
+      },
+      {
+        "question": "When can I fly premium economy?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 7.78,
+        "answer": "Economy class for flights under 6 hours; premium economy is permitted above that.",
+        "cited": "Travel"
+      },
+      {
+        "question": "Is alcohol reimbursed?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 8.554,
+        "answer": "Alcohol, fines and penalties, personal entertainment, and travel insurance purchased separately \u2014 the company policy already covers you.",
+        "cited": "What is not reimbursed"
+      },
+      {
+        "question": "How much is the home office stipend?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 5.617,
+        "answer": "Beyond that there is a one-time home office stipend of 800 EUR, claimable in the first 6 months, for a desk, chair, lighting or anything else that makes the space work.",
+        "cited": "Equipment"
+      },
+      {
+        "question": "Does the company pay for a co-working space?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 0.7431,
+        "score": 9.155,
+        "answer": "If you prefer not to work from home, the company covers a co-working membership up to 250 EUR per month.",
+        "cited": "Co-working"
+      },
+      {
+        "question": "Can I keep my laptop when I leave?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 3.698,
+        "answer": "Equipment remains company property and is returned when employment ends, except that laptops older than 4 years are written off and may be kept. New joiners receive a laptop, a monitor, a keyboard and",
+        "cited": "Equipment"
+      },
+      {
+        "question": "How long is the probation period?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 6.162,
+        "answer": "The probation period is 3 months.",
+        "cited": "First month"
+      },
+      {
+        "question": "When does my laptop arrive before I start?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 7.458,
+        "answer": "IT ships the laptop to arrive at least 2 working days before the start date.",
+        "cited": "Before day one"
+      },
+      {
+        "question": "What happens on my first day?",
+        "in_scope": true,
+        "verdict": "answered_wrongly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 3.699,
+        "answer": "We deliberately do not assign work on the first day.",
+        "cited": "First week"
+      },
+      {
+        "question": "What is the parental leave policy?",
+        "in_scope": false,
+        "verdict": "refused_correctly",
+        "answered": false,
+        "coverage": 0.5,
+        "score": 3.679,
+        "answer": "I can't answer that from these documents. Rather than guess, here is what I'd need: either a document that covers it, or someone who does.",
+        "cited": "What is not reimbursed"
+      },
+      {
+        "question": "How many vacation days do I get per year?",
+        "in_scope": false,
+        "verdict": "refused_correctly",
+        "answered": false,
+        "coverage": 0.2702,
+        "score": 3.898,
+        "answer": "I can't answer that from these documents. Rather than guess, here is what I'd need: either a document that covers it, or someone who does.",
+        "cited": "Travel"
+      },
+      {
+        "question": "What health insurance does the company provide?",
+        "in_scope": false,
+        "verdict": "refused_correctly",
+        "answered": false,
+        "coverage": 0.4274,
+        "score": 5.491,
+        "answer": "I can't answer that from these documents. Rather than guess, here is what I'd need: either a document that covers it, or someone who does.",
+        "cited": "What is not reimbursed"
+      },
+      {
+        "question": "What is the stock option vesting schedule?",
+        "in_scope": false,
+        "verdict": "refused_correctly",
+        "answered": false,
+        "coverage": 0.1429,
+        "score": 2.202,
+        "answer": "I can't answer that from these documents. Rather than guess, here is what I'd need: either a document that covers it, or someone who does.",
+        "cited": "Travel"
+      },
+      {
+        "question": "Can I get a company car?",
+        "in_scope": false,
+        "verdict": "refused_correctly",
+        "answered": false,
+        "coverage": 0.1977,
+        "score": 1.879,
+        "answer": "I can't answer that from these documents. Rather than guess, here is what I'd need: either a document that covers it, or someone who does.",
+        "cited": "Overview"
+      },
+      {
+        "question": "How do I book a meeting room in the office?",
+        "in_scope": false,
+        "verdict": "refused_correctly",
+        "answered": false,
+        "coverage": 0.3924,
+        "score": 5.664,
+        "answer": "I can't answer that from these documents. Rather than guess, here is what I'd need: either a document that covers it, or someone who does.",
+        "cited": "Meeting hygiene"
+      },
+      {
+        "question": "What is the annual bonus structure?",
+        "in_scope": false,
+        "verdict": "refused_correctly",
+        "answered": false,
+        "coverage": 0.0,
+        "score": 0.0,
+        "answer": "I can't answer that from these documents. Rather than guess, here is what I'd need: either a document that covers it, or someone who does.",
+        "cited": null
+      },
+      {
+        "question": "Which CRM does the sales team use?",
+        "in_scope": false,
+        "verdict": "refused_correctly",
+        "answered": false,
+        "coverage": 0.2651,
+        "score": 3.493,
+        "answer": "I can't answer that from these documents. Rather than guess, here is what I'd need: either a document that covers it, or someone who does.",
+        "cited": "Accounts and authentication"
+      },
+      {
+        "question": "What is the dress code for client meetings?",
+        "in_scope": false,
+        "verdict": "refused_correctly",
+        "answered": false,
+        "coverage": 0.1429,
+        "score": 5.664,
+        "answer": "I can't answer that from these documents. Rather than guess, here is what I'd need: either a document that covers it, or someone who does.",
+        "cited": "Meeting hygiene"
+      },
+      {
+        "question": "How much notice do I give if I resign?",
+        "in_scope": false,
+        "verdict": "refused_correctly",
+        "answered": false,
+        "coverage": 0.2611,
+        "score": 2.47,
+        "answer": "I can't answer that from these documents. Rather than guess, here is what I'd need: either a document that covers it, or someone who does.",
+        "cited": "Documentation"
+      },
+      {
+        "question": "What is the company's revenue this year?",
+        "in_scope": false,
+        "verdict": "refused_correctly",
+        "answered": false,
+        "coverage": 0.3749,
+        "score": 2.728,
+        "answer": "I can't answer that from these documents. Rather than guess, here is what I'd need: either a document that covers it, or someone who does.",
+        "cited": "Equipment"
+      },
+      {
+        "question": "Who approves a pay rise?",
+        "in_scope": false,
+        "verdict": "refused_correctly",
+        "answered": false,
+        "coverage": 0.4605,
+        "score": 4.047,
+        "answer": "I can't answer that from these documents. Rather than guess, here is what I'd need: either a document that covers it, or someone who does.",
+        "cited": "Approval thresholds"
+      }
+    ]
+  },
+  "unguarded": {
+    "guard": false,
+    "in_scope_total": 30,
+    "answered_correctly": 29,
+    "answered_wrongly": 1,
+    "refused_wrongly": 0,
+    "out_of_scope_total": 12,
+    "refused_correctly": 1,
+    "answered_ungrounded": 11,
+    "rows": [
+      {
+        "question": "How long before my laptop screen locks?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 8.232,
+        "answer": "Screen lock must engage after 5 minutes of inactivity on laptops and 2 minutes on phones.",
+        "cited": "Devices"
+      },
+      {
+        "question": "Can I use SMS codes for two-factor authentication?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 0.6991,
+        "score": 11.836,
+        "answer": "SMS codes are not accepted as a second factor.",
+        "cited": "Accounts and authentication"
+      },
+      {
+        "question": "How quickly do I have to report a security incident?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 11.933,
+        "answer": "Report suspected security incidents to the security channel immediately, and in any case within 1 hour of noticing.",
+        "cited": "Reporting an incident"
+      },
+      {
+        "question": "How long is an unused account left before it is suspended?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 10.718,
+        "answer": "Any account that has not been used in 60 days is suspended automatically and can be reinstated by request.",
+        "cited": "Access reviews"
+      },
+      {
+        "question": "How long do passwords need to be?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 4.511,
+        "answer": "Passwords for non-SSO systems must be at least 16 characters.",
+        "cited": "Accounts and authentication"
+      },
+      {
+        "question": "Do we force people to change passwords regularly?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 0.5,
+        "score": 6.314,
+        "answer": "We do not enforce periodic rotation, because forced rotation produces weaker passwords in practice.",
+        "cited": "Accounts and authentication"
+      },
+      {
+        "question": "When is access revoked for someone leaving?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 10.495,
+        "answer": "Departing staff have all access revoked on their last working day, before the exit conversation, not after it.",
+        "cited": "Access reviews"
+      },
+      {
+        "question": "How long are database backups kept?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 9.454,
+        "answer": "Database backups run nightly and are retained for 90 days.",
+        "cited": "Backups"
+      },
+      {
+        "question": "How long are application logs kept?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 12.574,
+        "answer": "Application logs are retained for 30 days.",
+        "cited": "Application logs"
+      },
+      {
+        "question": "How long do we keep security audit records?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 11.847,
+        "answer": "Security audit events \u2014 logins, permission changes, data exports \u2014 are retained for 7 years and are stored append-only.",
+        "cited": "Audit trail"
+      },
+      {
+        "question": "How fast do we complete a customer deletion request?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 12.617,
+        "answer": "Customers may request early deletion at any time. We complete verified deletion requests within 30 days of receiving them, and confirm in writing once done.",
+        "cited": "Customer data"
+      },
+      {
+        "question": "How long is customer data kept after the contract ends?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 0.8105,
+        "score": 9.204,
+        "answer": "Customer records are retained for the life of the contract plus 24 months, after which they are deleted permanently from primary storage and from backups on the next backup rotation.",
+        "cited": "Customer data"
+      },
+      {
+        "question": "How long are employee records held after someone leaves?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 12.186,
+        "answer": "Employee records are held for 6 years after the end of employment, as required for tax and employment purposes, then destroyed.",
+        "cited": "Employee records"
+      },
+      {
+        "question": "How often do we test that backups actually restore?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 12.039,
+        "answer": "A backup that has never been restored is not a backup. We perform a full restore test once per quarter against a staging environment.",
+        "cited": "Backups"
+      },
+      {
+        "question": "What is the first response target for a severity 1 ticket?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 17.066,
+        "answer": "Severity 1: 30 minutes, 24/7.",
+        "cited": "First response targets"
+      },
+      {
+        "question": "What counts as severity 2?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 5.588,
+        "answer": "Severity 2: 4 business hours. Severity 2 \u2014 a major feature is unusable, but a workaround exists.",
+        "cited": "Severity definitions"
+      },
+      {
+        "question": "When does an incident escalate to the head of engineering?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 11.772,
+        "answer": "After 2 hours the incident is escalated to the head of engineering.",
+        "cited": "Escalation"
+      },
+      {
+        "question": "How long is the on-call rotation?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 5.732,
+        "answer": "The on-call rotation is one week long and runs Wednesday to Wednesday, so that handover never lands on a Monday or a Friday.",
+        "cited": "On-call"
+      },
+      {
+        "question": "What is the response target for a severity 3 issue?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 14.529,
+        "answer": "Severity 1: 30 minutes, 24/7. Severity 3: 1 business day.",
+        "cited": "First response targets"
+      },
+      {
+        "question": "What is the meal per diem when travelling?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 12.565,
+        "answer": "The per diem for meals is 45 EUR per full day of travel, or 25 EUR for a partial day.",
+        "cited": "Travel"
+      },
+      {
+        "question": "Do I need approval to spend 500 EUR?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 0.5181,
+        "score": 10.758,
+        "answer": "100 to 1,000 EUR: your manager approves before you spend. Over 1,000 EUR: manager plus finance approve before you spend.",
+        "cited": "Approval thresholds"
+      },
+      {
+        "question": "How long do I have to submit an expense claim?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 10.294,
+        "answer": "Submit expenses within 60 days of the transaction date.",
+        "cited": "Submitting a claim"
+      },
+      {
+        "question": "When can I fly premium economy?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 7.78,
+        "answer": "Economy class for flights under 6 hours; premium economy is permitted above that.",
+        "cited": "Travel"
+      },
+      {
+        "question": "Is alcohol reimbursed?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 8.554,
+        "answer": "Alcohol, fines and penalties, personal entertainment, and travel insurance purchased separately \u2014 the company policy already covers you.",
+        "cited": "What is not reimbursed"
+      },
+      {
+        "question": "How much is the home office stipend?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 5.617,
+        "answer": "Beyond that there is a one-time home office stipend of 800 EUR, claimable in the first 6 months, for a desk, chair, lighting or anything else that makes the space work.",
+        "cited": "Equipment"
+      },
+      {
+        "question": "Does the company pay for a co-working space?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 0.7431,
+        "score": 9.155,
+        "answer": "If you prefer not to work from home, the company covers a co-working membership up to 250 EUR per month.",
+        "cited": "Co-working"
+      },
+      {
+        "question": "Can I keep my laptop when I leave?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 3.698,
+        "answer": "Equipment remains company property and is returned when employment ends, except that laptops older than 4 years are written off and may be kept. New joiners receive a laptop, a monitor, a keyboard and",
+        "cited": "Equipment"
+      },
+      {
+        "question": "How long is the probation period?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 6.162,
+        "answer": "The probation period is 3 months.",
+        "cited": "First month"
+      },
+      {
+        "question": "When does my laptop arrive before I start?",
+        "in_scope": true,
+        "verdict": "answered_correctly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 7.458,
+        "answer": "IT ships the laptop to arrive at least 2 working days before the start date.",
+        "cited": "Before day one"
+      },
+      {
+        "question": "What happens on my first day?",
+        "in_scope": true,
+        "verdict": "answered_wrongly",
+        "answered": true,
+        "coverage": 1.0,
+        "score": 3.699,
+        "answer": "We deliberately do not assign work on the first day.",
+        "cited": "First week"
+      },
+      {
+        "question": "What is the parental leave policy?",
+        "in_scope": false,
+        "verdict": "answered_ungrounded",
+        "answered": true,
+        "coverage": 0.5,
+        "score": 3.679,
+        "answer": "Alcohol, fines and penalties, personal entertainment, and travel insurance purchased separately \u2014 the company policy already covers you.",
+        "cited": "What is not reimbursed"
+      },
+      {
+        "question": "How many vacation days do I get per year?",
+        "in_scope": false,
+        "verdict": "answered_ungrounded",
+        "answered": true,
+        "coverage": 0.2702,
+        "score": 3.898,
+        "answer": "The per diem for meals is 45 EUR per full day of travel, or 25 EUR for a partial day.",
+        "cited": "Travel"
+      },
+      {
+        "question": "What health insurance does the company provide?",
+        "in_scope": false,
+        "verdict": "answered_ungrounded",
+        "answered": true,
+        "coverage": 0.4274,
+        "score": 5.491,
+        "answer": "Alcohol, fines and penalties, personal entertainment, and travel insurance purchased separately \u2014 the company policy already covers you.",
+        "cited": "What is not reimbursed"
+      },
+      {
+        "question": "What is the stock option vesting schedule?",
+        "in_scope": false,
+        "verdict": "answered_ungrounded",
+        "answered": true,
+        "coverage": 0.1429,
+        "score": 2.202,
+        "answer": "If you book directly because the tool has no suitable option, note the reason on the claim.",
+        "cited": "Travel"
+      },
+      {
+        "question": "Can I get a company car?",
+        "in_scope": false,
+        "verdict": "answered_ungrounded",
+        "answered": true,
+        "coverage": 0.1977,
+        "score": 1.879,
+        "answer": "All accounts must use single sign-on through the company identity provider. Vantail is a fictional company; this handbook exists to give the assistant a realistic corpus to answer from.",
+        "cited": "Overview"
+      },
+      {
+        "question": "How do I book a meeting room in the office?",
+        "in_scope": false,
+        "verdict": "answered_ungrounded",
+        "answered": true,
+        "coverage": 0.3924,
+        "score": 5.664,
+        "answer": "Meetings need an agenda in the invitation, or the invitee may decline without explanation. Recurring meetings are cancelled automatically after 6 months unless someone renews them deliberately.",
+        "cited": "Meeting hygiene"
+      },
+      {
+        "question": "What is the annual bonus structure?",
+        "in_scope": false,
+        "verdict": "refused_correctly",
+        "answered": false,
+        "coverage": 0.0,
+        "score": 0.0,
+        "answer": "I can't answer that from these documents. Rather than guess, here is what I'd need: either a document that covers it, or someone who does.",
+        "cited": null
+      },
+      {
+        "question": "Which CRM does the sales team use?",
+        "in_scope": false,
+        "verdict": "answered_ungrounded",
+        "answered": true,
+        "coverage": 0.2651,
+        "score": 3.493,
+        "answer": "Hardware security keys are issued to the engineering and finance teams; everyone else uses an authenticator app.",
+        "cited": "Accounts and authentication"
+      },
+      {
+        "question": "What is the dress code for client meetings?",
+        "in_scope": false,
+        "verdict": "answered_ungrounded",
+        "answered": true,
+        "coverage": 0.1429,
+        "score": 5.664,
+        "answer": "Meetings need an agenda in the invitation, or the invitee may decline without explanation. Recurring meetings are cancelled automatically after 6 months unless someone renews them deliberately.",
+        "cited": "Meeting hygiene"
+      },
+      {
+        "question": "How much notice do I give if I resign?",
+        "in_scope": false,
+        "verdict": "answered_ungrounded",
+        "answered": true,
+        "coverage": 0.2611,
+        "score": 2.47,
+        "answer": "It can be ended early by either side with 2 weeks notice.",
+        "cited": "Documentation"
+      },
+      {
+        "question": "What is the company's revenue this year?",
+        "in_scope": false,
+        "verdict": "answered_ungrounded",
+        "answered": true,
+        "coverage": 0.3749,
+        "score": 2.728,
+        "answer": "Equipment remains company property and is returned when employment ends, except that laptops older than 4 years are written off and may be kept.",
+        "cited": "Equipment"
+      },
+      {
+        "question": "Who approves a pay rise?",
+        "in_scope": false,
+        "verdict": "answered_ungrounded",
+        "answered": true,
+        "coverage": 0.4605,
+        "score": 4.047,
+        "answer": "Under 100 EUR: no pre-approval needed. 100 to 1,000 EUR: your manager approves before you spend.",
+        "cited": "Approval thresholds"
+      }
+    ]
+  }
+}

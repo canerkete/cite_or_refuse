@@ -1,0 +1,22 @@
+services:
+  assistant:
+    build: .
+    image: cite-or-refuse:latest
+    container_name: cite-or-refuse
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      # Point this at your own documents and the assistant answers from those
+      # instead. Read-only: the service never writes to the corpus.
+      - ./data/handbook:/app/data/handbook:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/stats"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

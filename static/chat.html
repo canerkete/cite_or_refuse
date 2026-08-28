@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cite or Refuse</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ground:   #f6f7f7;
+    --panel:    #ffffff;
+    --panel-2:  #f1f3f3;
+    --ink:      #0f1416;
+    --ink-2:    #4d585c;
+    --ink-3:    #7e8b8f;
+    --rule:     #e2e6e6;
+    --rule-2:   #cfd6d6;
+    --accent:   #0a7566;
+    --accent-w: #e2f0ed;
+    --good:     #14804a;
+    --good-w:   #e4f2ea;
+    --warn:     #a2620a;
+    --warn-w:   #fbf0dd;
+    --neutral-w:#eaeeef;
+    --shadow:   0 1px 2px rgba(15,25,25,.05), 0 8px 22px -16px rgba(15,25,25,.3);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ground:   #0c0f10;  --panel:    #14181a;  --panel-2:  #1b2123;
+      --ink:      #e9efee;  --ink-2:    #a3b0b1;  --ink-3:    #76858a;
+      --rule:     #232a2c;  --rule-2:   #2f383a;
+      --accent:   #35c3aa;  --accent-w: #10302b;
+      --good:     #46c47f;  --good-w:   #102a1c;
+      --warn:     #e0a24e;  --warn-w:   #2c2216;
+      --neutral-w:#1f2628;
+      --shadow:   0 1px 2px rgba(0,0,0,.4), 0 10px 26px -18px rgba(0,0,0,.9);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground:   #0c0f10;  --panel:    #14181a;  --panel-2:  #1b2123;
+    --ink:      #e9efee;  --ink-2:    #a3b0b1;  --ink-3:    #76858a;
+    --rule:     #232a2c;  --rule-2:   #2f383a;
+    --accent:   #35c3aa;  --accent-w: #10302b;
+    --good:     #46c47f;  --good-w:   #102a1c;
+    --warn:     #e0a24e;  --warn-w:   #2c2216;
+    --neutral-w:#1f2628;
+    --shadow:   0 1px 2px rgba(0,0,0,.4), 0 10px 26px -18px rgba(0,0,0,.9);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter,
+                 "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  .mono {
+    font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo,
+                 "DejaVu Sans Mono", Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .shell { max-width: 860px; margin: 0 auto; padding: 0 22px 40px; }
+
+  /* ----------------------------------------------------------- topbar */
+  .topbar {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 20px 0 16px; border-bottom: 1px solid var(--rule); margin-bottom: 20px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+  .glyph {
+    width: 28px; height: 28px; border-radius: 7px; flex: 0 0 auto;
+    background: var(--accent); display: grid; place-items: center;
+    color: var(--panel); font-weight: 700; font-size: 14px;
+  }
+  .brand h1 { font-size: 15.5px; font-weight: 600; margin: 0; letter-spacing: -.01em; }
+  .brand p  { margin: 0; font-size: 12px; color: var(--ink-3); }
+
+  .toggle {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 6px 12px; border-radius: 100px; cursor: pointer;
+    border: 1px solid var(--good); background: var(--good-w); color: var(--good);
+    font-size: 12.5px; font-weight: 500; user-select: none;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .toggle.off { border-color: var(--warn); background: var(--warn-w); color: var(--warn); }
+  .toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .switch {
+    width: 30px; height: 17px; border-radius: 100px; position: relative;
+    background: currentColor; opacity: .35; flex: 0 0 auto;
+  }
+  .switch::after {
+    content: ""; position: absolute; top: 2px; left: 2px;
+    width: 13px; height: 13px; border-radius: 50%; background: var(--panel);
+    transition: transform .16s;
+  }
+  .toggle:not(.off) .switch::after { transform: translateX(13px); }
+
+  /* --------------------------------------------------------- suggestions */
+  .suggest { margin-bottom: 18px; }
+  .suggest h2 {
+    font-size: 11px; font-weight: 600; letter-spacing: .06em; margin: 0 0 8px;
+    text-transform: uppercase; color: var(--ink-3);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    font: inherit; font-size: 12.5px; cursor: pointer; text-align: left;
+    padding: 6px 11px; border-radius: 100px; background: var(--panel);
+    border: 1px solid var(--rule-2); color: var(--ink-2);
+    transition: border-color .13s, color .13s;
+  }
+  .chip:hover, .chip:focus-visible {
+    border-color: var(--accent); color: var(--accent); outline: none;
+  }
+  .chip.uncovered { border-style: dashed; }
+  .chip .tag {
+    font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--ink-3); margin-left: 6px;
+  }
+
+  /* ------------------------------------------------------------ messages */
+  #log { display: flex; flex-direction: column; gap: 14px; min-height: 120px; }
+
+  .msg.user {
+    align-self: flex-end; max-width: 78%;
+    background: var(--accent); color: var(--panel);
+    padding: 9px 14px; border-radius: 14px 14px 3px 14px;
+  }
+
+  .msg.bot {
+    align-self: flex-start; max-width: 92%; width: 100%;
+    background: var(--panel); border: 1px solid var(--rule);
+    border-left: 3px solid var(--good);
+    border-radius: 3px 12px 12px 12px; box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .msg.bot.refused { border-left-color: var(--warn); }
+
+  .answer { padding: 13px 15px; }
+  .refusal-head {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 5px;
+    font-size: 12px; font-weight: 600; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--warn);
+  }
+  .grounded-head {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 5px;
+    font-size: 12px; font-weight: 600; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--good);
+  }
+  .why { font-size: 12.5px; color: var(--ink-2); margin-top: 7px; }
+
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    padding: 0 15px 12px;
+  }
+  .pill {
+    font-size: 11px; padding: 2px 8px; border-radius: 5px;
+    background: var(--neutral-w); color: var(--ink-2);
+  }
+  .pill.on  { background: var(--good-w); color: var(--good); }
+  .pill.off { background: var(--warn-w); color: var(--warn); }
+
+  .cite {
+    border-top: 1px solid var(--rule); background: var(--panel-2);
+    padding: 11px 15px;
+  }
+  .cite .label {
+    font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--ink-3); margin-bottom: 5px;
+  }
+  .cite .source {
+    font-size: 12.5px; font-weight: 600; color: var(--accent); margin-bottom: 5px;
+  }
+  .cite .quote {
+    font-size: 12.5px; color: var(--ink-2); line-height: 1.5;
+    border-left: 2px solid var(--rule-2); padding-left: 10px;
+  }
+
+  /* ------------------------------------------------------------- composer */
+  form {
+    display: flex; gap: 8px; margin-top: 20px; position: sticky; bottom: 0;
+    background: var(--ground); padding: 12px 0;
+  }
+  input[type=text] {
+    flex: 1; font: inherit; font-size: 14px; padding: 10px 13px;
+    border-radius: 9px; border: 1px solid var(--rule-2);
+    background: var(--panel); color: var(--ink);
+  }
+  input[type=text]:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  button.send {
+    font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer;
+    padding: 10px 18px; border-radius: 9px;
+    background: var(--accent); color: var(--panel); border: 1px solid var(--accent);
+  }
+  button.send:disabled { opacity: .5; cursor: default; }
+
+  footer { margin-top: 8px; font-size: 11.5px; color: var(--ink-3); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="glyph">❝</div>
+      <div>
+        <h1>Cite or Refuse</h1>
+        <p id="corpus">loading corpus…</p>
+      </div>
+    </div>
+    <button class="toggle" id="guard" aria-pressed="true">
+      <span class="switch"></span><span id="guard-label">Grounding guard on</span>
+    </button>
+  </div>
+
+  <div class="suggest">
+    <h2>Try one</h2>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div id="log"></div>
+
+  <form id="composer">
+    <input type="text" id="q" placeholder="Ask about the handbook…" autocomplete="off">
+    <button class="send" type="submit">Ask</button>
+  </form>
+
+  <footer>
+    Answers are drawn only from the documents in <span class="mono">data/handbook</span>.
+    Turn the guard off to see what the same question returns without it.
+  </footer>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var log = $("log"), guardOn = true;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function addUser(text) {
+    var el = document.createElement("div");
+    el.className = "msg user";
+    el.textContent = text;
+    log.appendChild(el);
+    el.scrollIntoView({ behavior: "smooth", block: "end" });
+  }
+
+  function addBot(reply) {
+    var el = document.createElement("div");
+    el.className = "msg bot" + (reply.answered ? "" : " refused");
+
+    var head = reply.answered
+      ? '<div class="grounded-head">✓ Answered from the documents</div>'
+      : '<div class="refusal-head">⚠ Not in these documents</div>';
+
+    var why = reply.answered
+      ? ""
+      : '<div class="why">' + esc(reply.reason) + "</div>";
+
+    var cite = "";
+    if (reply.citations && reply.citations.length) {
+      var c = reply.citations[0];
+      cite =
+        '<div class="cite">' +
+          '<div class="label">' +
+            (reply.answered ? "Source" : "Closest passage — not close enough") +
+          "</div>" +
+          '<div class="source">' + esc(c.document) + " › " + esc(c.heading) + "</div>" +
+          '<div class="quote">' + esc(c.text) + "</div>" +
+        "</div>";
+    }
+
+    el.innerHTML =
+      '<div class="answer">' + head + esc(reply.text) + why + "</div>" +
+      '<div class="meta">' +
+        '<span class="pill ' + (reply.guard ? "on" : "off") + '">guard ' +
+          (reply.guard ? "on" : "off") + "</span>" +
+        '<span class="pill mono">coverage ' + Math.round(reply.coverage * 100) + "%</span>" +
+        '<span class="pill mono">score ' + reply.score.toFixed(1) + "</span>" +
+        '<span class="pill">' + esc(reply.generator) + "</span>" +
+      "</div>" + cite;
+
+    log.appendChild(el);
+    el.scrollIntoView({ behavior: "smooth", block: "end" });
+  }
+
+  function ask(question) {
+    if (!question) return;
+    addUser(question);
+    $("q").value = "";
+
+    fetch("/api/ask", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ question: question, guard: guardOn })
+    })
+      .then(function (r) { return r.json(); })
+      .then(addBot)
+      .catch(function () {
+        addBot({
+          answered: false, text: "The service is not reachable.",
+          reason: "network error", coverage: 0, score: 0,
+          generator: "error", guard: guardOn, citations: []
+        });
+      });
+  }
+
+  $("composer").addEventListener("submit", function (e) {
+    e.preventDefault();
+    ask($("q").value.trim());
+  });
+
+  $("guard").addEventListener("click", function () {
+    guardOn = !guardOn;
+    this.classList.toggle("off", !guardOn);
+    this.setAttribute("aria-pressed", String(guardOn));
+    $("guard-label").textContent = guardOn ? "Grounding guard on" : "Grounding guard OFF";
+  });
+
+  fetch("/api/stats").then(function (r) { return r.json(); }).then(function (s) {
+    $("corpus").textContent =
+      s.documents + " documents · " + s.passages + " passages · answers cite their source";
+
+    s.suggestions.forEach(function (item) {
+      var b = document.createElement("button");
+      b.className = "chip" + (item.kind === "covered" ? "" : " uncovered");
+      b.innerHTML = esc(item.q) +
+        '<span class="tag">' + esc(item.kind) + "</span>";
+      b.addEventListener("click", function () { ask(item.q); });
+      $("chips").appendChild(b);
+    });
+  });
+})();
+</script>
+</body>
+</html>
